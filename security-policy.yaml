@@ -1,0 +1,11 @@
+policy:
+  fail_on:        # HARD GATE: blocks the pipeline
+    - severity: CRITICAL
+    - severity: HIGH
+  warn_on:        # SOFT GATE: report only
+    - severity: MEDIUM
+    - severity: LOW
+  ignore:         # Temporary exception (30 days)
+    - cve_id: CVE-2020-8203
+      reason: Demonstration exception for this assignment
+      expires: 2027-01-29
