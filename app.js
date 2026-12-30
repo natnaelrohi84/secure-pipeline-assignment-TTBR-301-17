@@ -22,3 +22,14 @@ app.get('/ping', (req, res) => {
   res.send('ok');
 });
 const socketUrl = 'ws://example.com/updates';
+
+// INTENTIONALLY VULNERABLE: command injection and unencrypted WebSocket
+const { exec } = require('child_process');
+function runPing(host) {
+  exec('ping -c 1 ' + host);
+}
+app.get('/ping', (req, res) => {
+  runPing(req.query.host);
+  res.send('ok');
+});
+const socketUrl = 'ws://example.com/updates';
